@@ -10,8 +10,8 @@ featured: true
 hasCaseStudy: true
 url: pantera.waw.pl
 href: https://pantera.waw.pl
-desc: Full redesign for a Warsaw martial arts and family sport club — a custom hand-coded WordPress theme, no page builder. First three weeks live — enquiries almost daily, ~3.5% of sessions ending in an enquiry, Google search traffic up by half.
-descPl: Pełny redesign dla warszawskiego klubu sztuk walki i sportu rodzinnego — autorski motyw WordPress pisany od zera, bez buildera. Pierwsze trzy tygodnie po starcie — zapytania niemal codziennie, ok. 3,5% sesji kończy się zapytaniem, ruch z Google większy o połowę.
+desc: Full redesign for a Warsaw martial arts and family sport club — a custom hand-coded WordPress theme, no page builder. Three months in — from page two of Google to page one, 51% more clicks from search, and four times the share of visitors sending an enquiry.
+descPl: Pełny redesign dla warszawskiego klubu sztuk walki i sportu rodzinnego — autorski motyw WordPress pisany od zera, bez buildera. Po trzech miesiącach — z drugiej strony Google na pierwszą, 51% więcej kliknięć z wyszukiwarki i cztery razy większy odsetek odwiedzających, którzy wysyłają zapytanie.
 locationPl: Mokotów, Warszawa · Krav Maga
 typePl: Strona marketingowa + CMS
 image: /images/pantera/hero.webp
@@ -20,71 +20,62 @@ tags:
   - WordPress
   - Polish
 toc:
-  - id: overview
-    title: Overview
   - id: results
     title: Results
-  - id: key-decisions
-    title: Key decisions
-  - id: stack
-    title: Stack
+  - id: problem
+    title: The problem
+  - id: what-i-did
+    title: What I did
 ---
 
 import {
-  Overview, Chapter, HeroAnatomy, InsightGrid, LighthouseCompare, Pills, BeforeAfterReveal
+  Challenge, HeroAnatomy, InsightGrid, BeforeAfterReveal, ContactCta
 } from '@/app/(frontend)/components/case-study'
 
-<Overview
-  id="overview"
-  brief="Pantera is a martial arts and family sport club in Warsaw's Mokotów district — Krav Maga, karate, and power training across age groups. The club needed one website that could serve three very different audiences: parents enrolling children, adults seeking self-defense training, and companies booking group training."
-  role="End-to-end: sitemap, wireframes, custom design system, and a production build as a hand-coded WordPress theme — no page builder — on ordinary hosting."
+<InsightGrid
+  id="results"
+  heading="Results — first three months"
+  intro="Google Search Console and Google Analytics 4, July – early December 2026. The new site launched on 1 September. August is peak enrolment season and November the quietest month, so a clean year-on-year comparison comes in September 2027."
+  cards={[
+    { label: '16.5 → 7.7 — average Google position', body: 'From page two of Google to page one. Old site in July–August against the last 28 days on the new one; on phones, where parents search, the average is 6.0.' },
+    { label: '+51% clicks from Google', body: 'Search clicks went from 5.9 to 9.0 a day — July–August on the old site against September to early December on the new one.' },
+    { label: '4× more visitors sending an enquiry', body: '10.5% of visitors sent the sign-up form, up from 2.6% on the old site (November–December against August). Phone, WhatsApp and email contacts went from 2 to 9 a month.' },
+    { label: 'No rankings lost in the migration', body: 'Dozens of old blog posts, categories and tags were 301-redirected to the new pages, so rankings moved over instead of resetting. "Krav maga dla dzieci Warszawa" — Krav Maga for kids, Warsaw — now sits at position 2.3.' },
+  ]}
+/>
+
+<Challenge
+  id="problem"
+  heading="The problem"
+  constraints={[
+    'Three audiences, one homepage',
+    'Page two of Google',
+    'Sign-up link buried in the menu',
+  ]}
+>
+Pantera is a martial arts and family sport club in Warsaw's Mokotów district. Its old site spoke to parents, adults and companies with one generic page, hid the sign-up link among the other menu items, and sat on the second page of Google. The club sells through a free trial class — and the old homepage did little to lead there.
+</Challenge>
+
+<HeroAnatomy
+  id="what-i-did"
+  heading="What I did"
+  items={[
+    { title: 'Each visitor gets their own path', description: 'Right below the hero, three cards route parents, adults and companies to pages written for them — nobody has to work out whether the club is for them.' },
+    { title: 'Every button leads to a conversation', description: 'A free trial class, booked by form, phone or WhatsApp. New members start with a person, not a checkout.' },
+    { title: 'A fast site the club edits itself', description: 'A custom WordPress theme with no page builder — the club changes content in the admin it already knows, and the layout cannot break. Google PageSpeed 95/100, up from 83.' },
+  ]}
 />
 
 <BeforeAfterReveal
   beforeSrc="/images/pantera/old-hero.png"
   afterSrc="/videos/pantera-hero.mp4"
   beforeAlt="Old pantera.waw.pl hero — generic WordPress theme with text overlay on stock-style image"
-  caption="Before / after — old WordPress hero next to the new looping cut."
+  caption="Before / after — the old homepage next to the new one, which opens with footage of real classes."
   size="full"
 />
 
-<InsightGrid
-  id="results"
-  heading="Results — first three weeks"
-  intro="Google Analytics 4, 31 August – 20 September 2026. Three weeks of live data after launch."
-  cards={[
-    { label: 'Enquiries almost daily', body: 'Contact requests arrived nearly every day — through the sign-up form and the direct phone, email, and WhatsApp links. Every CTA on the site ends in one of those channels by design.' },
-    { label: '~3.5% of sessions → enquiry', body: 'Roughly one visitor in thirty took a contact action. For a local service site with no online checkout, this is the number the whole design was aimed at.' },
-    { label: 'Search visits up ~50%', body: 'Traffic from Google search grew by about half compared with the week before launch. Part of that is the start of the school year — the honest read is the redesign and the season pulling in the same direction.' },
-    { label: '4 in 10 sessions viewed the schedule', body: 'Around 40% of sessions included a schedule view — visitors moving past the homepage into planning a real visit. Members also started paying online within the first weeks.' },
-  ]}
+<ContactCta
+  eyebrow="— Running a club or a school?"
+  text="If your site sits on page two of Google or doesn't turn visitors into enquiries, tell me what you run and I'll tell you what I would change."
+  label="Let's talk"
 />
-
-<LighthouseCompare
-  heading="Lighthouse before & after"
-  intro="The number that matters most is Cumulative Layout Shift — 0.235 → 0.015 — the only Core Web Vital users physically feel as the page loads."
-  oldLabel="Old site"
-  newLabel="Redesign"
-  metrics={[
-    { name: 'Performance', oldScore: 83, newScore: 95 },
-    { name: 'Accessibility', oldScore: 86, newScore: 92 },
-    { name: 'Best Practices', oldScore: 73, newScore: 100 },
-    { name: 'SEO', oldScore: 85, newScore: 100 },
-  ]}
-/>
-
-<HeroAnatomy
-  id="key-decisions"
-  heading="Four decisions that shaped the site"
-  intro="The full case study walks through eight decisions, the rejected layouts, and the performance work in detail — these four carry most of the result."
-  items={[
-    { title: 'Video hero over photography', description: 'A hand-edited 10-second loop of real training — kids first, then adult Krav Maga, then Tai Chi. Authentic proof of the training environment, not a stock substitute.' },
-    { title: 'Audience segmentation below the fold', description: 'Three cards route parents, adults, and companies immediately. The page asks one question — which class are you here for? — and routes, instead of trying to be one thing.' },
-    { title: 'Every CTA ends in a conversation', description: 'Pantera has no online checkout — the sales process runs through a free trial class. No "most popular" badge, no dead-end buttons; each path leads to a human.' },
-    { title: 'Custom theme, no builder', description: 'A WordPress theme written from scratch — hand-coded templates, no page builder, no plugin bloat — on ordinary hosting. Editors edit content, never layout.' },
-  ]}
-/>
-
-<Chapter id="stack" title="Stack" />
-
-<Pills items={['WordPress', 'Custom theme', 'No page builder', 'PHP', 'MySQL', 'Vanilla CSS & JS', 'Ordinary hosting']} />
