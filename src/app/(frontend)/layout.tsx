@@ -1,6 +1,7 @@
 import { IBM_Plex_Mono } from 'next/font/google'
 import React from 'react'
 import { headers } from 'next/headers'
+import Script from 'next/script'
 import './styles.css'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -30,6 +31,12 @@ export const viewport = {
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
+// Umami (self-hosted): page analytics + session recorder. Production only,
+// so local development never shows up in the stats or recordings.
+const UMAMI_HOST = 'https://umami.bigbrotech.pl'
+const UMAMI_WEBSITE_ID = 'f388c3d6-09af-46b0-97dd-f2abe297cf42'
+const UMAMI_ENABLED = process.env.NODE_ENV === 'production'
+
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
   const pathname = (await headers()).get('x-pathname') ?? ''
@@ -43,6 +50,20 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <Analytics />
         <SpeedInsights />
         {GA_MEASUREMENT_ID && <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />}
+        {UMAMI_ENABLED && (
+          <>
+            <Script
+              src={`${UMAMI_HOST}/script.js`}
+              data-website-id={UMAMI_WEBSITE_ID}
+              strategy="afterInteractive"
+            />
+            <Script
+              src={`${UMAMI_HOST}/recorder.js`}
+              data-website-id={UMAMI_WEBSITE_ID}
+              strategy="afterInteractive"
+            />
+          </>
+        )}
       </body>
     </html>
   )
