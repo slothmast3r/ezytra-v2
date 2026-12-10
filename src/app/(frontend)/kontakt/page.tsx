@@ -6,7 +6,7 @@ export const metadata = {
     'Opowiedz mi o swoim projekcie. Odpisuję w ciągu jednego dnia roboczego.',
   alternates: {
     canonical: '/kontakt',
-    languages: { en: '/en/contact', pl: '/kontakt' },
+    languages: { en: '/en/contact', pl: '/kontakt', 'x-default': '/en/contact' },
   },
 }
 

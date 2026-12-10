@@ -8,7 +8,7 @@ export const metadata = {
     'Projektant i developer z Warszawy. Projektuję i buduję strony internetowe od A do Z: projekt, kod, CMS i wdrożenie.',
   alternates: {
     canonical: '/',
-    languages: { en: '/en', pl: '/' },
+    languages: { en: '/en', pl: '/', 'x-default': '/en' },
   },
 }
 

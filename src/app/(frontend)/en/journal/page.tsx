@@ -4,6 +4,15 @@ import FooterBar from "../../components/FooterBar";
 import AnimatedLink from "../../components/AnimatedLink";
 import { getPublishedPosts, getReadTime, getVisiblePosts } from "@/content/posts";
 
+export const metadata = {
+  title: 'Journal — Ezytra',
+  description:
+    'Practical insights and process deep-dives from building websites: WordPress, WooCommerce, and plain CSS.',
+  alternates: {
+    canonical: '/en/journal',
+  },
+}
+
 function JournalHero() {
   const totalDocs = getPublishedPosts().length;
 

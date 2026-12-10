@@ -6,7 +6,7 @@ export const metadata = {
     'Ezytra to jedna osoba: projektant i developer z Warszawy, który buduje całą stronę — bez zespołu, bez przekazywania zadań, bez marży agencji.',
   alternates: {
     canonical: '/o-mnie',
-    languages: { en: '/en/about', pl: '/o-mnie' },
+    languages: { en: '/en/about', pl: '/o-mnie', 'x-default': '/en/about' },
   },
 }
 

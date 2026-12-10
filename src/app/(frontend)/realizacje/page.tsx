@@ -8,7 +8,7 @@ export const metadata = {
     'Wybrane realizacje: strony internetowe projektowane i budowane od pierwszej rozmowy do wdrożenia.',
   alternates: {
     canonical: '/realizacje',
-    languages: { en: '/en/work', pl: '/realizacje' },
+    languages: { en: '/en/work', pl: '/realizacje', 'x-default': '/en/work' },
   },
 }
 
