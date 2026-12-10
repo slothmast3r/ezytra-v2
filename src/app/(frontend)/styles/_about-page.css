@@ -36,9 +36,10 @@
 .about-hero__headline {
   font-family: var(--font-mono);
   font-weight: var(--w-bold);
-  font-size: clamp(2.75rem, 9.5vw, 8rem);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--track-display);
+  /* Same scale as the home hero headline, so the page sits with the rest. */
+  font-size: clamp(4rem, 6vw, 5.375rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   color: var(--text);
   margin: 0;
   display: flex;
@@ -72,7 +73,10 @@
 .about-hero__meta {
   margin: 0;
   display: grid;
-  gap: 0;
+  /* Label column sizes to the longest label (Polish ones run long); the rows
+     share it through subgrid so the values stay aligned. */
+  grid-template-columns: max-content 1fr;
+  gap: 0 var(--space-sm);
   grid-column: 2;
   align-self: end;
   width: 100%;
@@ -80,8 +84,8 @@
 
 .about-hero__meta-row {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: var(--space-sm);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: baseline;
   padding: 0.75rem 0;
   border-top: 1px solid var(--border);
@@ -364,4 +368,73 @@
   color: var(--muted);
   margin: 0;
   max-width: var(--measure-narrow);
+}
+
+/* ── Desktop density ───────────────────────────────────────────────────── */
+/* The viewport-height spacing above reads as empty on a desktop screen, so
+   wide layouts get fixed, tighter values in line with the other pages.
+   Tablet and mobile keep their own values from _responsive.css. */
+@media (min-width: 1101px) {
+  .about-hero {
+    padding-top: 5.5rem;
+    padding-bottom: 4rem;
+    /* Wide enough for the meta values to stay on one line. */
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  }
+
+  .about-bio {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  .about-bio__photo-wrap {
+    transform: none;
+  }
+  .about-bio__content {
+    padding-top: 0;
+  }
+  .about-bio__title {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-skills {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .about-skills__row {
+    padding: 1.25rem 0;
+  }
+
+  .about-values {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+  .about-values__title {
+    margin-bottom: 2.5rem;
+  }
+  .about-values__list {
+    gap: 2.5rem;
+  }
+  .about-values__item {
+    padding-top: 2rem;
+    /* Number sits level with the middle of its text block. */
+    align-items: center;
+  }
+  .about-values__num {
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1;
+  }
+  .about-values__body {
+    padding-top: 0;
+  }
+
+  .about-interests {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .about-interests__title {
+    margin-bottom: 2rem;
+  }
+  .about-interests__list {
+    row-gap: 2.5rem;
+  }
 }

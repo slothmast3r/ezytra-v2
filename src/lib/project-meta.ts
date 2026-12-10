@@ -9,6 +9,21 @@ export interface TocChapter {
   children?: TocChild[]
 }
 
+export type ProjectStatIcon = 'rank' | 'clicks' | 'leads' | 'impressions' | 'queries' | 'fresh'
+
+/**
+ * One headline number shown with an icon on the home page work list.
+ * Projects built from scratch carry a single 'fresh' entry instead: there is
+ * no earlier site to measure against.
+ */
+export interface ProjectStat {
+  icon: ProjectStatIcon
+  value: string
+  valuePl?: string
+  label: string
+  labelPl?: string
+}
+
 export interface ProjectMeta {
   slug: string
   name: string
@@ -29,6 +44,7 @@ export interface ProjectMeta {
   locationPl?: string
   typePl?: string
   tags?: string[]
+  stats?: ProjectStat[]
   image?: string
   video?: string
   meta?: {
@@ -46,5 +62,10 @@ export function localizeProject(p: ProjectMeta, locale: 'en' | 'pl'): ProjectMet
     desc: p.descPl ?? p.desc,
     location: p.locationPl ?? p.location,
     type: p.typePl ?? p.type,
+    stats: p.stats?.map((s) => ({
+      ...s,
+      value: s.valuePl ?? s.value,
+      label: s.labelPl ?? s.label,
+    })),
   }
 }

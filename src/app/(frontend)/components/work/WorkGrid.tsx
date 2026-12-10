@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react'
 import Button from '../Button'
 import Image from 'next/image'
+import ProjectStats from '../ProjectStats'
 import type { ProjectMeta } from '@/lib/project-meta'
 import type { Locale } from '../../i18n'
 
@@ -116,6 +117,7 @@ function ProjectInfo({ p, num, copy }: { p: Project; num: string; copy: GridCopy
         )}
       </h2>
       <p className="wa-card__location">{p.location}</p>
+      <ProjectStats stats={p.stats} className="wa-card__stats" />
       <p className="wa-card__desc">{p.desc}</p>
       <div className="wa-card__tags">
         {(p.tags ?? []).map((t) => <span key={t} className="tag">{t}</span>)}

@@ -135,13 +135,52 @@
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--muted);
-  margin-bottom: 1.25rem;
 }
 
-.work__tags {
+/* headline numbers: icon + value + label, always visible under the location */
+.work__stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 1rem 2.5rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.work__stat {
+  display: grid;
+  grid-template-columns: 1.25rem auto;
+  align-items: center;
+  gap: 0.125rem 0.625rem;
+}
+
+.work__stat-icon {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+.work__stat-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.work__stat-value {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.work__stat-label {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
 }
 
 .work__desc {
@@ -177,7 +216,9 @@
 }
 
 .mockup__screen {
-  aspect-ratio: 16 / 10;
+  /* Project screenshots are ~2.1:1 browser captures; a taller frame crops
+     their sides and cuts the site's own headline. */
+  aspect-ratio: 2.1 / 1;
   background: var(--bg-3);
   position: relative;
   overflow: hidden;

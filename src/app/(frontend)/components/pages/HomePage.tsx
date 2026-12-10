@@ -7,6 +7,7 @@ import Button from "../Button";
 import SiteFooter from "../SiteFooter";
 import AnimatedLink from "../AnimatedLink";
 import ProcessSection from "../ProcessSection";
+import ProjectStats from "../ProjectStats";
 import { getAllProjects } from "@/lib/projects";
 import { withVerifiedStatus } from "@/lib/site-status";
 import { localizeProject } from "@/lib/project-meta";
@@ -184,7 +185,6 @@ async function ProjectsList({
 
   return projects.map((p, i) => {
     const num = String(i + 1).padStart(2, "0");
-    const tags = p.tags ?? [];
     // Title goes where the row's primary action goes: the case study when
     // there is one, otherwise the live site (same target as the caption).
     const caseStudyHref = p.hasCaseStudy && p.slug ? `/en/work/${p.slug}` : null;
@@ -212,13 +212,7 @@ async function ProjectsList({
                 )}
               </h3>
               <p className="work__location">{p.location}</p>
-              <div className="work__tags">
-                {tags.map((tag) => (
-                  <span key={tag} className="tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <ProjectStats stats={p.stats} />
             </div>
           </div>
           <div className="work__body">
@@ -255,7 +249,7 @@ async function ProjectsList({
                       alt={p.name}
                       fill
                       sizes="(max-width: 1100px) 100vw, 40rem"
-                      style={{ objectFit: "cover" }}
+                      style={{ objectFit: "cover", objectPosition: "left top" }}
                     />
                   )}
                 </div>

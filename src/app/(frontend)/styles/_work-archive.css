@@ -233,6 +233,11 @@ Work Archive (editorial spread)
   color: var(--muted);
 }
 
+/* headline numbers (shared .work__stats list); the card's own gap spaces it */
+.wa-card__stats {
+  margin: 0.375rem 0;
+}
+
 .wa-card__desc {
   font-family: var(--font-mono);
   font-size: 0.9375rem;
